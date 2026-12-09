@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free, client-side ATS-Friendly Dynamic Resume Generator with a Dual-Mode Job and Internship Skill-Gap Analyzer built using pure HTML5, CSS3, and Vanilla JavaScript.">
+  <title>ATS-Friendly Dynamic Resume Generator &amp; Skill-Gap Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR (Hidden during Print / PDF Export) -->
+  <header class="top-navbar">
+    <div class="nav-brand">
+      <h1>ATS Resume Generator &amp; Skill-Gap Analyzer</h1>
+      <p>100% Client-Side &bull; Role-Neutral ATS PDF &bull; Jobs, Internships &amp; Custom JD</p>
+    </div>
+    <div class="nav-actions">
+      <button type="button" id="sample-intern-btn" class="btn-nav">Fresher / Intern Sample</button>
+      <button type="button" id="sample-job-btn" class="btn-nav">Full-Time Job Sample</button>
+      <button type="button" id="clear-optional-btn" class="btn-nav">Clear Optional</button>
+      <button type="button" id="theme-toggle-btn" class="btn-theme">Dark Mode: OFF</button>
+    </div>
+  </header>
+
+  <!-- MAIN TWO-COLUMN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN: 4-STEP NUMBERED INPUT FORM (Hidden on Print) -->
+    <section class="form-panel" aria-label="Resume Input Form">
+      <form id="resume-form">
+
+        <!-- STEP 1: PERSONAL & CONTACT DETAILS -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">1</span>
+            <h2>Personal &amp; Contact Details</h2>
+          </div>
+          <p class="step-hint">Prints cleanly at the top of your resume. Target job or internship labels are never added here.</p>
+
+          <label for="input-name">Full Name</label>
+          <input type="text" id="input-name" placeholder="e.g., Aarav Sharma" required>
+
+          <div class="two-col-inputs">
+            <div>
+              <label for="input-email">Email Address</label>
+              <input type="email" id="input-email" placeholder="e.g., aarav@email.com" required>
+            </div>
+            <div>
+              <label for="input-phone">Phone Number</label>
+              <input type="text" id="input-phone" placeholder="e.g., +91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="two-col-inputs">
+            <div>
+              <label for="input-links">GitHub / LinkedIn (Optional)</label>
+              <input type="text" id="input-links" placeholder="e.g., github.com/aarav | linkedin.com/in/aarav">
+            </div>
+            <div>
+              <label for="input-location">City, State (Optional)</label>
+              <input type="text" id="input-location" placeholder="e.g., Greater Noida, UP">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: DYNAMIC EDUCATION & MULTI-COLUMN TECHNICAL SKILLS -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">2</span>
+            <h2>Education &amp; Technical Skills</h2>
+          </div>
+
+          <div class="sub-bar">
+            <span class="sub-label">Education Entries</span>
+            <button type="button" id="add-edu-btn" class="btn-small">+ Add Another Education</button>
+          </div>
+          <div id="education-cards-container">
+            <!-- Dynamic Education cards are injected here by script.js -->
+          </div>
+
+          <label for="input-skills">Technical Skills (separate with commas)</label>
+          <input type="text" id="input-skills" placeholder="e.g., HTML, CSS, JavaScript, SQL, Git" required>
+
+          <label for="input-skills-cols">Resume Skills Layout (ATS-Safe CSS Grid)</label>
+          <select id="input-skills-cols">
+            <option value="3" selected>3 Columns (Compact — Best for 6–12 Skills)</option>
+            <option value="2">2 Columns (Balanced)</option>
+            <option value="1">1 Column (Classic Vertical List)</option>
+          </select>
+        </div>
+
+        <!-- STEP 3: OPTIONAL SECTIONS (AUTO-HIDE IF LEFT BLANK) -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">3</span>
+            <h2>Optional Sections (Auto-Hide if Blank)</h2>
+          </div>
+          <p class="step-hint">Leave any field empty and its heading automatically disappears from the resume.</p>
+
+          <label for="input-summary">Professional Summary (Optional)</label>
+          <textarea id="input-summary" rows="2" placeholder="2 concise lines summarizing your technical strengths and goals."></textarea>
+
+          <label for="input-experience">Work Experience / Internships (One bullet per line — Leave blank for Freshers)</label>
+          <textarea id="input-experience" rows="3" placeholder="e.g., Web Development Intern, ABC Tech (May–Jul 2026): Built responsive dashboards using HTML, CSS, and JavaScript."></textarea>
+
+          <label for="input-projects">Academic Projects (One bullet per line)</label>
+          <textarea id="input-projects" rows="3" placeholder="e.g., ATS Resume Generator &amp; Skill-Gap Analyzer: Built a zero-dependency web app in Vanilla JS with dynamic DOM cards and @media print PDF export."></textarea>
+
+          <label for="input-certifications">Certifications &amp; Achievements (One bullet per line)</label>
+          <textarea id="input-certifications" rows="2" placeholder="e.g., Harvard CS50P — Introduction to Programming with Python (2026)"></textarea>
+        </div>
+
+        <!-- STEP 4: JOB & INTERNSHIP SKILL-GAP CHECKER -->
+        <div class="step-card step-card-accent">
+          <div class="step-header">
+            <span class="step-badge badge-gold">4</span>
+            <h2>Job &amp; Internship Skill-Gap Checker</h2>
+          </div>
+          <p class="step-hint">Used strictly to calculate your skill gap — never printed onto your resume.</p>
+
+          <label for="input-role">Select Target Job Role, Internship, or Custom JD</label>
+          <select id="input-role">
+            <optgroup label="Full-Time Job Roles (8 Core Competencies)">
+              <option value="job_fullstack">Job: Full-Stack Software Engineer</option>
+              <option value="job_sde">Job: Software Development Engineer (SDE-1)</option>
+              <option value="job_data">Job: Data Analyst / BI Engineer</option>
+              <option value="job_frontend">Job: Frontend Web Engineer</option>
+              <option value="job_python">Job: Python Backend Engineer</option>
+              <option value="job_cloud">Job: Cloud &amp; DevOps Engineer</option>
+            </optgroup>
+            <optgroup label="Student Internship Tracks (7 Core Competencies)">
+              <option value="intern_frontend" selected>Intern: Frontend Web Developer Intern</option>
+              <option value="intern_data">Intern: Data Analyst Intern</option>
+              <option value="intern_sde">Intern: Software Developer Intern</option>
+              <option value="intern_python">Intern: Python Developer Intern</option>
+              <option value="intern_cloud">Intern: Cloud &amp; DevOps Intern</option>
+            </optgroup>
+            <optgroup label="Custom Company Job Description">
+              <option value="custom_jd">Custom Job Description (Paste Required Skills)</option>
+            </optgroup>
+          </select>
+
+          <div id="custom-jd-box" class="custom-jd-box hidden">
+            <label for="input-custom-jd">Paste Required Skills from Job Description (comma-separated)</label>
+            <input type="text" id="input-custom-jd" placeholder="e.g., Python, SQL, Git, FastAPI, Redis">
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+          <button type="submit" id="generate-btn" class="btn-primary">Update Resume &amp; Check Skills</button>
+          <button type="button" id="print-btn" class="btn-secondary">Print / Save ATS PDF</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- RIGHT COLUMN: SKILL-GAP DASHBOARD + WHITE A4 ATS RESUME SHEET -->
+    <section class="output-panel" aria-label="Skill-Gap Analysis and Resume Preview">
+
+      <!-- ROLE SKILL-GAP DASHBOARD (Hidden on Print) -->
+      <div id="skill-gap-panel" class="gap-dashboard">
+        <div class="gap-top-row">
+          <div>
+            <span class="gap-eyebrow">Job &amp; Internship Skill-Gap Dashboard (Hidden on PDF)</span>
+            <h2 id="gap-role-title">Target Role: Frontend Web Developer Intern</h2>
+          </div>
+          <div class="gap-score-pill" id="gap-score-pill">0% Match</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="gap-progress-bar" class="progress-fill"></div>
+        </div>
+        <p id="gap-score-text" class="gap-summary-line">0 of 7 core skills matched.</p>
+
+        <div class="gap-lists">
+          <div class="gap-group">
+            <span class="gap-label matched-label">Skills You Have:</span>
+            <div id="gap-matched-list" class="chip-container"></div>
+          </div>
+          <div class="gap-group">
+            <span class="gap-label missing-label">Recommended Skills to Learn (Click +Tag to add live):</span>
+            <div id="gap-missing-list" class="chip-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PURE WHITE A4 ATS-SAFE RESUME SHEET (Always White in Dark Mode & Print) -->
+      <article id="resume-paper" class="resume-paper" aria-label="ATS Resume Preview">
+
+        <header class="resume-header">
+          <h1 id="display-name">Your Full Name</h1>
+          <p id="display-contact">email@example.com | +91 00000 00000</p>
+        </header>
+
+        <section id="section-summary" class="resume-block">
+          <h3>Professional Summary</h3>
+          <p id="display-summary"></p>
+        </section>
+
+        <section id="section-education" class="resume-block">
+          <h3>Education</h3>
+          <div id="display-education-list"></div>
+        </section>
+
+        <section id="section-skills" class="resume-block">
+          <h3>Technical Skills</h3>
+          <ul id="display-skills" class="skills-grid cols-3"></ul>
+        </section>
+
+        <section id="section-experience" class="resume-block">
+          <h3>Work Experience</h3>
+          <ul id="display-experience" class="bullet-list"></ul>
+        </section>
+
+        <section id="section-projects" class="resume-block">
+          <h3>Academic Projects</h3>
+          <ul id="display-projects" class="bullet-list"></ul>
+        </section>
+
+        <section id="section-certifications" class="resume-block">
+          <h3>Certifications &amp; Achievements</h3>
+          <ul id="display-certifications" class="bullet-list"></ul>
+        </section>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
